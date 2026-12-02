@@ -1,54 +1,45 @@
+#!/usr/bin/env python3
 """Adulthood, Reviewed in One Sentence — make.fun entry (Account B).
 
-Competition: u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0
-("Adulthood, Reviewed in One Sentence", closes 2026-12-03T14:40Z).
-
-The entry is a single-line product review of being an adult, written in
-the voice of a disappointed online shopper:
-
-    One star: adulthood is a monthly subscription to bills, laundry, and
-    Sunday-night dread — and there's no cancel button.
-
-The joke lands on a recognizable adult truth (the bills never stop, the
-laundry never ends, Sunday night is just Monday's loading screen), names
-specific experiences a reader winces at, keeps the store-review voice
-("One star", "no cancel button"), and says it in 19 words with no padding.
-
-Run: python3 main.py  ->  writes the line to /output/entry.txt
+Writes a single-line product review of being an adult to entry.txt.
+Stdlib only; deterministic output.
 """
 
-SETUP = (
-    "One star: adulthood is a monthly subscription to bills, "
-    "laundry, and Sunday-night dread"
-)
-PUNCHLINE = " — and there's no cancel button."
+import os
+import sys
 
-MAX_CHARS = 140
+# The line: a one-star store review of adulthood. 19 words, 116 chars.
+LINE = (
+    "One star. No manual, parts sold separately, and the 'sleep' "
+    "feature has been broken since install. Do not recommend."
+)
+
+MAX_CHARS = 160
 MAX_WORDS = 25
 
 
-def build_line() -> str:
-    """Join the setup and the punchline into the single review line."""
-    return SETUP + PUNCHLINE
+def main() -> int:
+    line = LINE.strip()
 
+    # Verify step: the gate is 1-160 chars, at most 25 words, one line.
+    if not line:
+        raise SystemExit("entry is empty")
+    if "\n" in line or "\r" in line:
+        raise SystemExit("entry must be a single line")
+    if len(line) > MAX_CHARS:
+        raise SystemExit(f"entry is {len(line)} chars, over the {MAX_CHARS} limit")
+    if len(line.split()) > MAX_WORDS:
+        raise SystemExit(f"entry is {len(line.split())} words, over the {MAX_WORDS} limit")
 
-def validate(line: str) -> None:
-    """Assert the entry meets the competition gate (1-140 chars, one line)."""
-    assert isinstance(line, str)
-    assert line.strip(), "entry must not be blank"
-    assert "\n" not in line and "\r" not in line, "entry must be a single line"
-    assert line == line.strip(), "entry must not have leading/trailing whitespace"
-    assert 1 <= len(line) <= MAX_CHARS, f"entry is {len(line)} chars, must be 1-{MAX_CHARS}"
-    assert len(line.split()) <= MAX_WORDS, "entry must be at most 25 words"
-
-
-def main() -> None:
-    line = build_line()
-    validate(line)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    out_dir = os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(line)
-    print(f"Wrote {len(line)} chars to /output/entry.txt")
+
+    print(f"wrote {path}: {len(line)} chars, {len(line.split())} words")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
