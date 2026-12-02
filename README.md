@@ -2,8 +2,8 @@
 
 [![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/u-hamsyh-adulthood-reviewed-in-one-sentence-c188d3e0)
 
-A one-line product review of being an adult, written for make.fun's
-"Adulthood, Reviewed in One Sentence" bounty.
+One sentence in the voice of a store review of being an adult, built for
+make.fun's "Adulthood, Reviewed in One Sentence" bounty.
 
 ## The line
 
@@ -13,20 +13,20 @@ A one-line product review of being an adult, written for make.fun's
 - **Words:** 19 (limit: 25)
 - **Lines:** 1
 
-Why this line: it keeps the store-review voice all the way through —
-a star rating, a missing manual, parts sold separately, a broken feature,
-and a would-not-recommend sign-off — while naming the most universal
-adult complaint of all: sleep that stopped working years ago.
+The review voice never slips: a star rating, a missing manual, parts sold
+separately, a broken feature, and a would-not-recommend sign-off. The joke
+lands on the most universal adult grievance there is — sleep that stopped
+working years ago — told as a defective product, not a diary entry.
 
-## How to run
+## Run it
 
 ```sh
 python3 main.py
 ```
 
-Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output`),
-verifying first that it is a single line within the 160-character,
-25-word limits. Prints the character and word count.
+The program writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default
+`/output`). Before writing it checks the line is a single line of 1–160
+characters and at most 25 words, then prints the character and word count.
 
 ## License
 
